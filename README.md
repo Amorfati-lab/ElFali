@@ -1,0 +1,2 @@
+# ElFali
+Kaderinizi belirler 
