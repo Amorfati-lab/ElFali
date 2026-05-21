@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Elite Chiromancy - Mistik El Falı & Yıldız Haritası</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="stars-container"></div>
+    
+    <header>
+        <div class="lang-selector">
+            <select id="lang-select">
+                <option value="tr">Türkçe</option>
+                <option value="en">English</option>
+                <option value="es">Español</option>
+                <option value="pt">Português</option>
+                <option value="fr">Français</option>
+                <option value="de">Deutsch</option>
+                <option value="it">Italiano</option>
+                <option value="ja">日本語</option>
+                <option value="ru">Pусский</option>
+                <option value="nl">Nederlands</option>
+            </select>
+        </div>
+        <div class="logo">
+            <span class="symbol">✧</span>
+            <h1 id="ui-title">Elite Chiromancy</h1>
+            <span class="symbol">✧</span>
+        </div>
+        <p id="ui-tagline" class="tagline">Mistik Rehberiniz</p>
+    </header>
+
+    <main id="app-container">
+        <!-- Initial Home Screen -->
+        <section id="home-screen" class="active">
+            <div class="mystic-orb">
+                <div class="orb-content">
+                    <span class="orb-icon">👁️</span>
+                </div>
+            </div>
+            <h2 id="home-title">Kaderinizi Keşfedin</h2>
+            <p id="home-desc">El falınız ve yıldız haritanızın eşsiz uyumuyla geleceğinize ışık tutun.</p>
+            
+            <!-- Daily Insight Section -->
+            <div id="daily-insight" class="daily-card hidden">
+                <h3 id="daily-title">Günün Mistik Mesajı</h3>
+                <div class="daily-content">
+                    <p class="daily-label" id="daily-affirmation-label">Günün Olumlaması</p>
+                    <p id="daily-affirmation" class="daily-text"></p>
+                    <div class="daily-divider"></div>
+                    <p class="daily-label" id="daily-horoscope-label">Günün Burç Yorumu</p>
+                    <p id="daily-horoscope" class="daily-text"></p>
+                </div>
+            </div>
+
+            <button id="start-btn" class="mystic-button">Yolculuğa Başla</button>
+        </section>
+
+        <!-- Birth Details Form -->
+        <section id="form-screen">
+            <h2 id="birth-header">Yıldız Haritanız</h2>
+            <p id="birth-tagline">Doğum bilgileriniz, gökyüzündeki yerinizi belirler.</p>
+            <form id="details-form">
+                <div class="form-group">
+                    <label for="birth-date" id="label-date">Doğum Tarihi</label>
+                    <input type="date" id="birth-date" name="birth-date" required>
+                </div>
+                <div class="form-group">
+                    <label for="birth-time" id="label-time">Doğum Saati</label>
+                    <input type="time" id="birth-time" name="birth-time" required>
+                </div>
+                <div class="form-group">
+                    <label for="birth-place" id="label-place">Doğum Yeri</label>
+                    <input type="text" id="birth-place" name="birth-place" placeholder="Şehir giriniz..." required>
+                </div>
+                <button type="submit" id="calc-btn" class="mystic-button">Yıldızları Hesapla</button>
+            </form>
+        </section>
+
+        <!-- Reader Selection Screen -->
+        <section id="reader-screen" class="screen hidden">
+            <h2 id="reader-header">Falcı Seçimi</h2>
+            <p id="reader-tagline">Kaderinizi kimin yorumlamasını istersiniz?</p>
+            
+            <div class="reader-grid">
+                <div class="reader-card" data-reader="r1">
+                    <div class="reader-icon">🧘</div>
+                    <h3 class="reader-name">Mistik Hoca</h3>
+                    <p class="reader-desc">Ruhsal ve derin manevi yorumlar.</p>
+                    <button class="reader-select-btn" data-reader="r1">Seç</button>
+                </div>
+                <div class="reader-card" data-reader="r2">
+                    <div class="reader-icon">🔭</div>
+                    <h3 class="reader-name">Bilge Astronom</h3>
+                    <p class="reader-desc">Mantıksal ve yıldız odaklı analizler.</p>
+                    <button class="reader-select-btn" data-reader="r2">Seç</button>
+                </div>
+                <div class="reader-card" data-reader="r3">
+                    <div class="reader-icon">😇</div>
+                    <h3 class="reader-name">Hissiyatlı Melek</h3>
+                    <p class="reader-desc">Duygusal ve empati dolu yaklaşımlar.</p>
+                    <button class="reader-select-btn" data-reader="r3">Seç</button>
+                </div>
+                <div class="reader-card premium" data-reader="r4_premium">
+                    <div class="premium-badge">PREMIUM</div>
+                    <div class="reader-icon">👑</div>
+                    <h3 class="reader-name">Baş Rahip</h3>
+                    <p class="reader-desc">Gerçeğe en yakın, profesyonel detaylı analiz.</p>
+                    <button class="reader-select-btn" data-reader="r4_premium">Seç</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Palm Scanning Screen -->
+        <section id="palm-screen" class="screen hidden">
+            <h2 id="palm-header">El Falı Analizi</h2>
+            <p id="palm-tagline">Elinizi kameraya yaklaştırın veya kamerasız devam etmek için fotoğraf yükleyin.</p>
+            
+            <div class="palm-upload-container">
+                <div id="palm-preview" class="palm-preview">
+                    <video id="camera-feed" autoplay playsinline style="display:none; width:100%; height:100%; object-fit:cover;"></video>
+                    <canvas id="palm-overlay" style="position:absolute; top:0; left:0; width:100%; height:100%; pointer-events:none;"></canvas>
+                    <div class="scan-line"></div>
+                    <span class="upload-icon">✋</span>
+                    <p id="upload-text">Fotoğraf Yüklemek İçin Tıklayın</p>
+                </div>
+                <input type="file" id="palm-input" accept="image/*" hidden>
+            </div>
+
+            <div class="camera-controls">
+                <button id="open-camera-btn" class="mystic-secondary-button">Kamerayı Aç</button>
+                <button id="capture-btn" class="mystic-button" style="display:none;">Fotoğraf Çek</button>
+            </div>
+            
+            <button id="scan-btn" class="mystic-button disabled" disabled>Analizi Başlat</button>
+        </section>
+
+        <!-- Result Screen -->
+        <section id="result-screen">
+            <div class="result-header">
+                <div id="result-badge" class="rank-badge">Mistik Analiz Tamamlandı</div>
+            </div>
+            <div id="result-content" class="result-content">
+                <!-- Dynamic Content Here -->
+            </div>
+            
+            <div class="result-actions">
+                <button id="share-btn" class="mystic-button">Falı Paylaş</button>
+                <button id="restart-btn" class="mystic-secondary-button">Yeni Bir Fal Bak</button>
+            </div>
+        </section>
+    </main>
+
+    <script type="module" src="main.js"></script>
+</body>
+</html>
